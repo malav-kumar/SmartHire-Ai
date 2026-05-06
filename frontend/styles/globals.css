@@ -1,0 +1,386 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #17202a;
+  --muted: #687380;
+  --line: #d9dee6;
+  --primary: #176b5d;
+  --primary-dark: #0f5147;
+  --accent: #c45735;
+  --danger: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+label {
+  color: var(--text);
+  display: grid;
+  font-weight: 650;
+  gap: 8px;
+}
+
+input,
+textarea {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  outline: none;
+  padding: 12px 14px;
+  resize: vertical;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23, 107, 93, 0.12);
+}
+
+.appShell {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 28px;
+}
+
+.topbar,
+.actionRow,
+.candidateInputHeader,
+.rankingHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+.workspaceGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
+}
+
+.panel,
+.authPanel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+
+.resultPanel {
+  align-content: start;
+}
+
+.fullWidthPanel {
+  margin-top: 20px;
+}
+
+.panelTitle {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton,
+.iconButton,
+.linkButton {
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 750;
+  gap: 8px;
+  justify-content: center;
+}
+
+.primaryButton {
+  background: var(--primary);
+  color: #fff;
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.primaryButton:hover {
+  background: var(--primary-dark);
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondaryButton,
+.ghostButton {
+  background: #edf3f1;
+  color: var(--primary-dark);
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.iconButton,
+.linkButton {
+  background: transparent;
+}
+
+.iconButton {
+  color: var(--danger);
+  height: 34px;
+  width: 34px;
+}
+
+.linkButton {
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.alert {
+  background: #fff1f0;
+  border: 1px solid #ffccc7;
+  border-radius: 8px;
+  color: var(--danger);
+  margin-bottom: 16px;
+  padding: 12px 14px;
+}
+
+.emptyState {
+  align-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  display: flex;
+  min-height: 260px;
+  padding: 24px;
+}
+
+.evaluationStack,
+.candidateList {
+  display: grid;
+  gap: 14px;
+}
+
+.scoreBand {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scoreBand div {
+  background: #f1f6f5;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.scoreBand span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scoreBand strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+.listBlock {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.listBlock ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.listBlock p,
+.rankingBody p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.breakdownList {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.breakdownRow {
+  align-items: center;
+  background: #f8fafb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.breakdownRow span {
+  color: var(--muted);
+}
+
+.breakdownRow strong {
+  color: var(--text);
+}
+
+.candidateInput {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.rankingList {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rankingItem {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 44px 1fr;
+  padding: 14px;
+}
+
+.rankBadge {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  font-weight: 850;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.rankingBody {
+  display: grid;
+  gap: 8px;
+}
+
+.scoreTrack {
+  background: #edf0f4;
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.scoreTrack div {
+  background: var(--primary);
+  height: 100%;
+}
+
+.authShell,
+.centerScreen {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.authPanel {
+  display: grid;
+  gap: 18px;
+  max-width: 420px;
+  padding: 28px;
+  width: 100%;
+}
+
+.inputWithIcon {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  padding: 0 12px;
+}
+
+.inputWithIcon input {
+  border: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 860px) {
+  .appShell {
+    padding: 18px;
+  }
+
+  .workspaceGrid,
+  .scoreBand {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .actionRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
